@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Habitat - PandaPedia</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #ffffff; min-height: 100vh; }
+        header { padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8e8e8; background: white; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: #202124; text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .search-header { flex: 1; max-width: 600px; margin: 0 40px; }
+        .search-box-small { width: 100%; padding: 10px 15px; border: 1px solid #dfe1e5; border-radius: 24px; font-size: 14px; outline: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: #5f6368; text-decoration: none; font-size: 14px; }
+        article { max-width: 900px; margin: 40px auto; padding: 0 40px; }
+        h1 { font-size: 42px; color: #202124; margin-bottom: 10px; border-bottom: 1px solid #e8e8e8; padding-bottom: 20px; }
+        h2 { font-size: 28px; color: #202124; margin: 30px 0 15px 0; padding-top: 20px; }
+        p { font-size: 16px; line-height: 1.8; color: #3c4043; margin-bottom: 20px; }
+        .hero-image { width: 100%; height: 400px; background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 150px; margin-bottom: 30px; }
+        footer { background: #f2f2f2; padding: 30px 40px; margin-top: 60px; text-align: center; color: #70757a; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span class="logo-icon">🐼</span><span>PandaPedia</span></a>
+        <div class="search-header"><input type="text" class="search-box-small" placeholder="Search PandaPedia..." id="searchInput"></div>
+        <nav class="nav-links"><a href="index.html">Home</a></nav>
+    </header>
+    <article>
+        <h1>Panda Habitat</h1>
+        <div class="hero-image">🏔️</div>
+        <p>Giant pandas inhabit temperate broadleaf and mixed forests in mountain ranges of central China, primarily in Sichuan province. These forests at elevations of 1,200-3,400 meters provide cool, wet conditions and dense bamboo understory essential for panda survival.</p>
+        <h2>Geographic Distribution</h2>
+        <p>Today, wild giant pandas are found only in six isolated mountain ranges: Qinling, Minshan, Qionglai, Liangshan, Daxiangling, and Xiaoxiangling. Historically, they ranged across southern and eastern China, but human development has drastically reduced their range.</p>
+        <h2>Forest Requirements</h2>
+        <p>Pandas need old-growth forests with dense bamboo coverage, access to water sources, suitable denning sites in tree hollows or caves, and connections to other panda populations. Climate change threatens to eliminate significant bamboo habitat in coming decades.</p>
+        <h2>Red Panda Habitat</h2>
+        <p>Red pandas live in the Himalayan mountain ranges across Nepal, India, Bhutan, and China at elevations of 2,200-4,800 meters. They prefer temperate forests with dense canopy and moderate slopes, spending most time in trees.</p>
+        <p><a href="index.html" style="color: #1a73e8;">← Back to Home</a></p>
+    </article>
+    <footer><p>&copy; 2026 PandaPedia. All rights reserved.</p></footer>
+    <script>document.getElementById('searchInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') window.location.href = 'index.html'; });</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Conservation - PandaPedia</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #ffffff; min-height: 100vh; }
+        header { padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8e8e8; background: white; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: #202124; text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .search-header { flex: 1; max-width: 600px; margin: 0 40px; }
+        .search-box-small { width: 100%; padding: 10px 15px; border: 1px solid #dfe1e5; border-radius: 24px; font-size: 14px; outline: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: #5f6368; text-decoration: none; font-size: 14px; }
+        article { max-width: 900px; margin: 40px auto; padding: 0 40px; }
+        h1 { font-size: 42px; color: #202124; margin-bottom: 10px; border-bottom: 1px solid #e8e8e8; padding-bottom: 20px; }
+        .article-meta { color: #5f6368; font-size: 14px; margin-bottom: 30px; padding-top: 10px; }
+        .hero-image { width: 100%; height: 400px; background: linear-gradient(135deg, #34a853 0%, #4285f4 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 150px; margin-bottom: 30px; }
+        h2 { font-size: 28px; color: #202124; margin: 30px 0 15px 0; padding-top: 20px; }
+        p { font-size: 16px; line-height: 1.8; color: #3c4043; margin-bottom: 20px; }
+        .success-box { background: #e8f5e9; border-left: 4px solid #34a853; padding: 20px; margin: 30px 0; border-radius: 4px; }
+        .success-box h3 { color: #1b5e20; margin-bottom: 15px; font-size: 20px; }
+        .challenge-box { background: #fff3e0; border-left: 4px solid #f57c00; padding: 20px; margin: 30px 0; border-radius: 4px; }
+        .challenge-box h3 { color: #e65100; margin-bottom: 15px; font-size: 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; }
+        .stat-card { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-number { font-size: 36px; font-weight: 600; color: #1a73e8; margin-bottom: 10px; }
+        .stat-label { font-size: 14px; color: #5f6368; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; line-height: 1.6; }
+        footer { background: #f2f2f2; padding: 30px 40px; margin-top: 60px; text-align: center; color: #70757a; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span class="logo-icon">🐼</span><span>PandaPedia</span></a>
+        <div class="search-header"><input type="text" class="search-box-small" placeholder="Search PandaPedia..." id="searchInput"></div>
+        <nav class="nav-links"><a href="index.html">Home</a><a href="#about">About</a></nav>
+    </header>
+    <article>
+        <h1>Panda Conservation: A Success Story</h1>
+        <div class="article-meta">Last updated: February 14, 2026 | Reading time: 8 minutes</div>
+        <div class="hero-image">🌱</div>
+        <p>The conservation of giant pandas represents one of the most successful wildlife conservation efforts in history. From being critically endangered in the 1980s to being downlisted to "Vulnerable" in 2016, the panda's recovery demonstrates what can be achieved through dedicated conservation efforts, international cooperation, and significant investment in habitat protection.</p>
+        <h2>Current Conservation Status</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1,864</div>
+                <div class="stat-label">Wild Giant Pandas (2014 census)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">600+</div>
+                <div class="stat-label">Pandas in Captivity</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">67</div>
+                <div class="stat-label">Nature Reserves in China</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">&lt;10,000</div>
+                <div class="stat-label">Wild Red Pandas</div>
+            </div>
+        </div>
+        <div class="success-box">
+            <h3>Major Conservation Achievements</h3>
+            <ul>
+                <li><strong>Population Recovery:</strong> Giant panda population increased by 17% between 2003 and 2014</li>
+                <li><strong>Habitat Protection:</strong> Over 1.3 million hectares of panda habitat now protected</li>
+                <li><strong>Status Upgrade:</strong> Downlisted from "Endangered" to "Vulnerable" by IUCN in 2016</li>
+                <li><strong>Breeding Success:</strong> Over 600 pandas in captive breeding programs worldwide</li>
+                <li><strong>Reforestation:</strong> Significant reforestation in key panda habitats</li>
+                <li><strong>Community Engagement:</strong> Local communities benefiting from ecotourism and conservation jobs</li>
+            </ul>
+        </div>
+        <h2>Conservation Strategies</h2>
+        <p><strong>Protected Areas and Reserves:</strong> China has established 67 panda nature reserves, protecting about 66% of wild giant pandas and 54% of their habitat. These reserves provide safe havens where pandas can live, breed, and thrive without human interference.</p>
+        <p><strong>Habitat Corridors:</strong> One of the biggest threats to pandas is habitat fragmentation. Conservation efforts now focus on creating and maintaining forest corridors that connect isolated panda populations, allowing genetic exchange and access to diverse bamboo forests.</p>
+        <p><strong>Captive Breeding Programs:</strong> Highly successful breeding programs in facilities like the Chengdu Research Base of Giant Panda Breeding have mastered panda reproduction. These programs serve as insurance populations and have achieved remarkable success with artificial insemination and cub survival rates.</p>
+        <p><strong>Reintroduction Programs:</strong> China has begun carefully reintroducing captive-bred pandas into the wild. While challenging, several pandas have successfully adapted to wild conditions, marking an important milestone in conservation efforts.</p>
+        <p><strong>Community-Based Conservation:</strong> Modern conservation recognizes that protecting pandas requires working with local communities. Programs now provide alternative livelihoods, compensation for crop damage, and ecotourism opportunities that make conservation economically beneficial for local people.</p>
+        <h2>Threats Remaining</h2>
+        <div class="challenge-box">
+            <h3>Current Conservation Challenges</h3>
+            <ul>
+                <li><strong>Climate Change:</strong> Could eliminate up to 35% of panda's bamboo habitat over the next 80 years</li>
+                <li><strong>Habitat Fragmentation:</strong> Isolated populations face genetic bottlenecks</li>
+                <li><strong>Infrastructure Development:</strong> Roads, dams, and urbanization continue to fragment habitat</li>
+                <li><strong>Small Population Size:</strong> Despite increases, population still vulnerable to disease and natural disasters</li>
+                <li><strong>Bamboo Flowering Cycles:</strong> Mass bamboo die-offs can create food shortages</li>
+            </ul>
+        </div>
+        <h2>Red Panda Conservation</h2>
+        <p>While giant pandas have seen remarkable recovery, red pandas remain endangered with less than 10,000 individuals in the wild. Their conservation faces unique challenges including larger geographic distribution across multiple countries, less international attention and funding, habitat loss in the Himalayas, and illegal pet trade and poaching for fur.</p>
+        <p>Conservation efforts for red pandas include transboundary cooperation between India, Nepal, Bhutan, and China, community forest management programs, anti-poaching initiatives, and captive breeding programs at zoos worldwide.</p>
+        <h2>The Role of International Cooperation</h2>
+        <p>Panda conservation has benefited enormously from international cooperation. China's "panda diplomacy"—loaning pandas to zoos worldwide—has raised global awareness and funding for conservation. International organizations like WWF (which uses the panda as its logo), Wildlife Conservation Society, and numerous zoos contribute expertise and resources to conservation efforts.</p>
+        <h2>Economic Impact of Conservation</h2>
+        <p>Panda conservation generates significant economic benefits through ecotourism, with visitors spending millions annually to see pandas in reserves and breeding centers, providing jobs for local communities, increasing property values in nearby areas, and supporting entire ecosystems. Studies show that the "umbrella species" effect of protecting pandas conserves thousands of other species sharing their habitat.</p>
+        <h2>Future Outlook</h2>
+        <p>While panda conservation has achieved remarkable success, continued effort is essential. Climate change poses perhaps the greatest long-term threat, requiring adaptive management strategies, expansion and connection of protected areas, sustainable development around panda habitat, and continued monitoring and research.</p>
+        <p>The success of panda conservation demonstrates that with sufficient resources, political will, and international cooperation, we can reverse the decline of endangered species. The panda's story offers hope for conservation efforts worldwide.</p>
+        <p><a href="index.html" style="color: #1a73e8;">← Back to Home</a></p>
+    </article>
+    <footer><p>&copy; 2026 PandaPedia. All rights reserved.</p></footer>
+    <script>document.getElementById('searchInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') window.location.href = 'index.html'; });</script>
+</body>
+</html>

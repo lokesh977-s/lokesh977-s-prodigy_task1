@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giant Panda - PandaPedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 500;
+            color: #202124;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+        }
+
+        .search-header {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-box-small {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box-small:focus {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        article {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #202124;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e8e8e8;
+            padding-bottom: 20px;
+        }
+
+        .article-meta {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #34a853 0%, #4285f4 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #202124;
+            margin: 30px 0 15px 0;
+            padding-top: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3c4043;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #4285f4;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .info-box h3 {
+            color: #202124;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .related-links {
+            background: #f1f3f4;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .related-links h3 {
+            margin-bottom: 20px;
+            color: #202124;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .related-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #3c4043;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .related-card .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .related-card .title {
+            font-weight: 500;
+            color: #1a73e8;
+        }
+
+        footer {
+            background: #f2f2f2;
+            padding: 30px 40px;
+            margin-top: 60px;
+            text-align: center;
+            color: #70757a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .search-header {
+                margin: 0;
+                width: 100%;
+            }
+
+            article {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                height: 250px;
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🐼</span>
+            <span>PandaPedia</span>
+        </a>
+        <div class="search-header">
+            <input type="text" class="search-box-small" placeholder="Search PandaPedia..." id="searchInput">
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <article>
+        <h1>Giant Panda (Ailuropoda melanoleuca)</h1>
+        <div class="article-meta">
+            Last updated: February 14, 2026 | Reading time: 8 minutes
+        </div>
+
+        <div class="hero-image">🐼</div>
+
+        <p>
+            The <strong>giant panda</strong> (Ailuropoda melanoleuca), also known as the panda bear or simply panda, is a bear species endemic to China. It is characterized by its bold black-and-white coat and rotund body. The giant panda lives in a few mountain ranges in central China, mainly in Sichuan, and also in neighboring Shaanxi and Gansu provinces.
+        </p>
+
+        <h2>Physical Characteristics</h2>
+        <p>
+            Adult giant pandas typically weigh between 70 to 125 kg (155 to 276 lb), with males being about 10-20% larger than females. They can reach up to 1.8 meters (6 feet) in length. The giant panda's distinctive black-and-white coloration provides camouflage in their snowy and rocky habitat, with the black fur around their eyes, ears, legs, and shoulders contrasting sharply with their white face, neck, and body.
+        </p>
+
+        <div class="info-box">
+            <h3>Quick Facts</h3>
+            <ul>
+                <li><strong>Scientific Name:</strong> Ailuropoda melanoleuca</li>
+                <li><strong>Average Lifespan:</strong> 20-30 years in the wild, up to 35 in captivity</li>
+                <li><strong>Weight:</strong> 70-125 kg (155-276 lbs)</li>
+                <li><strong>Height:</strong> 60-90 cm (2-3 feet) at shoulder</li>
+                <li><strong>Diet:</strong> 99% bamboo, occasionally other plants and small animals</li>
+                <li><strong>Conservation Status:</strong> Vulnerable (upgraded from Endangered in 2016)</li>
+                <li><strong>Population:</strong> Approximately 1,864 in the wild (2014 census)</li>
+            </ul>
+        </div>
+
+        <h2>Habitat and Distribution</h2>
+        <p>
+            Giant pandas live in the mountain ranges of central China, primarily in Sichuan province, but also in Shaanxi and Gansu. They inhabit temperate broadleaf and mixed forests with dense bamboo undergrowth at elevations between 1,200 and 3,400 meters (3,900-11,100 feet). These forests provide the cool, wet conditions that pandas prefer and support the diverse bamboo species that make up their diet.
+        </p>
+
+        <p>
+            Historically, giant pandas ranged across southern and eastern China, northern Myanmar, and northern Vietnam. However, farming, deforestation, and other development have pushed the species into only six isolated forest fragments in the Qinling, Minshan, Qionglai, Liangshan, Daxiangling, and Xiaoxiangling mountain ranges.
+        </p>
+
+        <h2>Diet and Feeding Behavior</h2>
+        <p>
+            Despite being classified as a carnivore, the giant panda's diet is primarily herbivorous, consisting almost exclusively of bamboo. They consume between 12 to 38 kilograms (26 to 84 pounds) of bamboo daily, which they must eat for 12-16 hours per day to meet their energy requirements. This is because bamboo is low in nutrients, and the panda's digestive system, inherited from carnivorous ancestors, is not particularly efficient at extracting energy from plant material.
+        </p>
+
+        <p>
+            Giant pandas have evolved several adaptations for their bamboo diet, including a pseudo-thumb (an enlarged wrist bone) that helps them grip bamboo stalks, and strong jaw muscles with large molars for crushing tough bamboo. They eat various parts of bamboo—stems, leaves, and shoots—depending on the season and bamboo species available.
+        </p>
+
+        <h2>Behavior and Social Structure</h2>
+        <p>
+            Giant pandas are generally solitary animals, with adults occupying territories that overlap with those of other pandas. They communicate through scent marking, vocalizations, and occasional visual signals. Despite their bulk, giant pandas are excellent tree climbers and use trees to escape danger, sunbathe, rest, and in some cases, to signal their readiness to mate.
+        </p>
+
+        <p>
+            These bears are primarily terrestrial but are also skilled swimmers. They are most active during dawn and dusk (crepuscular), spending the rest of their time eating or sleeping. Unlike other bear species, giant pandas do not hibernate because their bamboo diet does not allow them to build up sufficient fat reserves.
+        </p>
+
+        <h2>Reproduction and Life Cycle</h2>
+        <p>
+            Giant pandas have a notoriously low reproductive rate. Females are fertile for only 2-3 days per year, typically in the spring (March to May). After a gestation period of 95-160 days, females give birth to one or two cubs, though they can usually only successfully raise one cub at a time. Newborn pandas are extremely small, weighing only 90-130 grams (3-5 ounces), and are born blind and helpless.
+        </p>
+
+        <p>
+            Cubs remain with their mothers for 18 months to 2 years before becoming independent. They reach sexual maturity at 4-8 years of age. This slow reproductive rate is one of the main challenges facing panda conservation efforts.
+        </p>
+
+        <div class="info-box">
+            <h3>Conservation Success Story</h3>
+            <p>
+                In 2016, the giant panda was downgraded from "Endangered" to "Vulnerable" on the IUCN Red List, marking a significant conservation success. This improvement was due to decades of dedicated conservation efforts, including:
+            </p>
+            <ul>
+                <li>Expansion of protected areas and wildlife reserves</li>
+                <li>Reforestation programs and habitat corridors</li>
+                <li>Successful captive breeding programs</li>
+                <li>Community engagement and eco-tourism initiatives</li>
+                <li>Anti-poaching measures and law enforcement</li>
+            </ul>
+            <p>
+                However, the species still faces threats from habitat fragmentation and climate change, which could eliminate more than 35% of the panda's bamboo habitat over the next 80 years.
+            </p>
+        </div>
+
+        <h2>Cultural Significance</h2>
+        <p>
+            The giant panda has become an international symbol of wildlife conservation and is China's national treasure. It appears on Chinese gold coins and has been used as the logo of the World Wildlife Fund (WWF) since its founding in 1961. The panda's image has been used in diplomacy, with China loaning pandas to zoos worldwide as a gesture of goodwill, a practice known as "panda diplomacy."
+        </p>
+
+        <div class="related-links">
+            <h3>Related Articles</h3>
+            <div class="related-grid">
+                <a href="bamboo-diet.html" class="related-card">
+                    <div class="icon">🎋</div>
+                    <div class="title">Bamboo Diet</div>
+                    <div>Learn about the panda's unique dietary needs</div>
+                </a>
+                <a href="conservation.html" class="related-card">
+                    <div class="icon">🌱</div>
+                    <div class="title">Conservation</div>
+                    <div>Efforts to protect pandas</div>
+                </a>
+                <a href="breeding.html" class="related-card">
+                    <div class="icon">👶</div>
+                    <div class="title">Breeding Programs</div>
+                    <div>Captive breeding success</div>
+                </a>
+                <a href="habitat.html" class="related-card">
+                    <div class="icon">🏔️</div>
+                    <div class="title">Habitat</div>
+                    <div>Where pandas live</div>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 PandaPedia. All rights reserved. | <a href="index.html" style="color: #1a73e8; text-decoration: none;">Back to Home</a></p>
+    </footer>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

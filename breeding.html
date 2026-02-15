@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Breeding Programs - PandaPedia</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #ffffff; min-height: 100vh; }
+        header { padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8e8e8; background: white; position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: #202124; text-decoration: none; }
+        .logo-icon { font-size: 28px; }
+        .search-header { flex: 1; max-width: 600px; margin: 0 40px; }
+        .search-box-small { width: 100%; padding: 10px 15px; border: 1px solid #dfe1e5; border-radius: 24px; font-size: 14px; outline: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: #5f6368; text-decoration: none; font-size: 14px; }
+        article { max-width: 900px; margin: 40px auto; padding: 0 40px; }
+        h1 { font-size: 42px; color: #202124; margin-bottom: 10px; border-bottom: 1px solid #e8e8e8; padding-bottom: 20px; }
+        h2 { font-size: 28px; color: #202124; margin: 30px 0 15px 0; padding-top: 20px; }
+        p { font-size: 16px; line-height: 1.8; color: #3c4043; margin-bottom: 20px; }
+        .info-box { background: #fce4ec; border-left: 4px solid #e91e63; padding: 20px; margin: 30px 0; border-radius: 4px; }
+        .hero-image { width: 100%; height: 400px; background: linear-gradient(135deg, #e91e63 0%, #f06292 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 150px; margin-bottom: 30px; }
+        footer { background: #f2f2f2; padding: 30px 40px; margin-top: 60px; text-align: center; color: #70757a; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span class="logo-icon">🐼</span><span>PandaPedia</span></a>
+        <div class="search-header"><input type="text" class="search-box-small" placeholder="Search PandaPedia..." id="searchInput"></div>
+        <nav class="nav-links"><a href="index.html">Home</a></nav>
+    </header>
+    <article>
+        <h1>Panda Breeding Programs</h1>
+        <div class="hero-image">👶</div>
+        <p>Captive breeding programs have been crucial to panda conservation. With breeding season lasting only 2-3 days annually and low reproductive rates, breeding pandas in captivity presented enormous challenges. Through decades of research and dedication, breeding centers have achieved remarkable success.</p>
+        <h2>Breeding Challenges</h2>
+        <p>Female pandas are only fertile for 24-72 hours per year, making timing critical. Cubs are born extremely small (90-130g) and vulnerable. Mothers often reject one twin if two are born. These challenges required innovative solutions including artificial insemination, twin-swapping techniques where staff rotate twins with their mother, incubators for vulnerable cubs, and careful monitoring of hormones and behavior.</p>
+        <div class="info-box"><h3>Success Story: Chengdu Research Base</h3><p>The Chengdu Research Base of Giant Panda Breeding started with 6 sick and rescued pandas in 1987. Today it houses over 200 pandas and has achieved consistent breeding success with natural mating increasingly common and high cub survival rates.</p></div>
+        <h2>Baby Panda Development</h2>
+        <p>Newborn pandas are born pink, blind, and helpless weighing about 1/900th of their mother's weight. By 1-2 weeks, black and white markings appear. At 6-8 weeks, eyes open. Cubs start crawling at 3 months and walking at 3-4 months. They're weaned around 8-9 months but stay with mother for 18 months.</p>
+        <p><a href="index.html" style="color: #1a73e8;">← Back to Home</a></p>
+    </article>
+    <footer><p>&copy; 2026 PandaPedia. All rights reserved.</p></footer>
+    <script>document.getElementById('searchInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') window.location.href = 'index.html'; });</script>
+</body>
+</html>

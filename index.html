@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PandaPedia - The Panda Encyclopedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 500;
+            color: #202124;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #202124;
+        }
+
+        .sign-in-btn {
+            background: #1a73e8;
+            color: white;
+            padding: 9px 23px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .sign-in-btn:hover {
+            background: #1765cc;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .logo-large {
+            font-size: 92px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .site-title {
+            font-size: 48px;
+            color: #202124;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .site-title span {
+            display: inline-block;
+        }
+
+        .site-title .p1 { color: #4285f4; }
+        .site-title .a { color: #ea4335; }
+        .site-title .n { color: #fbbc04; }
+        .site-title .d { color: #4285f4; }
+        .site-title .a2 { color: #34a853; }
+        .site-title .p2 { color: #ea4335; }
+        .site-title .e { color: #4285f4; }
+        .site-title .di { color: #34a853; }
+        .site-title .aa { color: #ea4335; }
+
+        .subtitle {
+            font-size: 18px;
+            color: #5f6368;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* Search Box */
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 50px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .search-box:hover {
+            border-color: #c6c6c6;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.08);
+        }
+
+        .search-box:focus {
+            border-color: transparent;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6;
+            font-size: 20px;
+        }
+
+        .mic-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4285f4;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-btn {
+            background: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            padding: 10px 24px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .search-btn:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+            border: 1px solid #dadce0;
+            background: #f8f9fa;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .quick-links-title {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 15px;
+        }
+
+        .topics {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 700px;
+        }
+
+        .topic-tag {
+            background: #f1f3f4;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            color: #3c4043;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .topic-tag:hover {
+            background: #e8eaed;
+        }
+
+        /* Footer */
+        footer {
+            background: #f2f2f2;
+            padding: 15px 40px;
+            border-top: 1px solid #e4e4e4;
+            color: #70757a;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sign In Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: #202124;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .modal p {
+            color: #5f6368;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #202124;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        .modal-btn {
+            background: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: #1765cc;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* Autocomplete suggestions */
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 6px rgba(32,33,36,0.28);
+            margin-top: -24px;
+            padding-top: 24px;
+            display: none;
+            z-index: 10;
+        }
+
+        .suggestions.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .suggestion-item:hover {
+            background: #f8f9fa;
+        }
+
+        .suggestion-icon {
+            color: #9aa0a6;
+            font-size: 18px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .site-title {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .logo-large {
+                font-size: 64px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                display: none;
+            }
+
+            footer {
+                padding: 15px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🐼</span>
+            <span>PandaPedia</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#articles">Articles</a>
+            <a href="#gallery">Gallery</a>
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar"></div>
+                <span id="userName"></span>
+            </div>
+            <button class="sign-in-btn" id="signInBtn">Sign in</button>
+        </nav>
+    </header>
+
+    <main>
+        <div class="logo-large">🐼</div>
+        <h1 class="site-title">
+            <span class="p1">P</span><span class="a">a</span><span class="n">n</span><span class="d">d</span><span class="a2">a</span><span class="p2">P</span><span class="e">e</span><span class="di">d</span><span class="aa">i</span><span class="a">a</span>
+        </h1>
+        <p class="subtitle">The comprehensive encyclopedia of everything panda</p>
+
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input 
+                type="text" 
+                class="search-box" 
+                placeholder="Search panda facts, species, habitat..."
+                id="searchInput"
+            >
+            <span class="mic-icon">🎤</span>
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <div class="button-container">
+            <button class="search-btn" onclick="performSearch()">PandaPedia Search</button>
+            <button class="search-btn" onclick="randomArticle()">I'm Feeling Lucky</button>
+        </div>
+
+        <div class="quick-links">
+            <p class="quick-links-title">Popular topics:</p>
+            <div class="topics">
+                <a onclick="searchTopic('Giant Pandas')" class="topic-tag">Giant Pandas</a>
+                <a onclick="searchTopic('Red Pandas')" class="topic-tag">Red Pandas</a>
+                <a onclick="searchTopic('Bamboo Diet')" class="topic-tag">Bamboo Diet</a>
+                <a onclick="searchTopic('Conservation')" class="topic-tag">Conservation</a>
+                <a onclick="searchTopic('Habitat')" class="topic-tag">Habitat</a>
+                <a onclick="searchTopic('Breeding Programs')" class="topic-tag">Breeding Programs</a>
+                <a onclick="searchTopic('Panda Behavior')" class="topic-tag">Panda Behavior</a>
+                <a onclick="searchTopic('Endangered Species')" class="topic-tag">Endangered Species</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#settings">Settings</a>
+        </div>
+        <div class="footer-links">
+            <a href="#about">About PandaPedia</a>
+            <a href="#contact">Contact</a>
+            <a href="#help">Help</a>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Sign in to PandaPedia</h2>
+            <p>Access personalized panda content and save your favorites</p>
+            <form id="signInForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="modal-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const suggestions = document.getElementById('suggestions');
+        const signInBtn = document.getElementById('signInBtn');
+        const signInModal = document.getElementById('signInModal');
+        const closeModal = document.querySelector('.close');
+        const signInForm = document.getElementById('signInForm');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+
+        // Search suggestions with corresponding pages
+        const pandaSuggestions = {
+            'giant panda lifespan': 'giant-panda.html',
+            'giant panda habitat': 'giant-panda.html',
+            'giant panda diet': 'giant-panda.html',
+            'red panda vs giant panda': 'red-panda.html',
+            'red panda facts': 'red-panda.html',
+            'panda conservation status': 'conservation.html',
+            'panda breeding season': 'breeding.html',
+            'why do pandas eat bamboo': 'bamboo-diet.html',
+            'panda population 2024': 'conservation.html',
+            'baby panda development': 'breeding.html'
+        };
+
+        // Topic to page mapping
+        const topicPages = {
+            'Giant Pandas': 'giant-panda.html',
+            'Red Pandas': 'red-panda.html',
+            'Bamboo Diet': 'bamboo-diet.html',
+            'Conservation': 'conservation.html',
+            'Habitat': 'habitat.html',
+            'Breeding Programs': 'breeding.html',
+            'Panda Behavior': 'behavior.html',
+            'Endangered Species': 'conservation.html'
+        };
+
+        // Check if user is already signed in
+        const currentUser = localStorage.getItem('pandapediaUser');
+        if (currentUser) {
+            showUserInfo(currentUser);
+        }
+
+        // Sign in modal functionality
+        signInBtn.addEventListener('click', function() {
+            signInModal.style.display = 'block';
+        });
+
+        closeModal.addEventListener('click', function() {
+            signInModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target == signInModal) {
+                signInModal.style.display = 'none';
+            }
+        });
+
+        signInForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const name = email.split('@')[0];
+            
+            localStorage.setItem('pandapediaUser', name);
+            showUserInfo(name);
+            signInModal.style.display = 'none';
+            signInForm.reset();
+        });
+
+        function showUserInfo(name) {
+            signInBtn.style.display = 'none';
+            userInfo.style.display = 'flex';
+            userName.textContent = name;
+            userAvatar.textContent = name.charAt(0).toUpperCase();
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', function(e) {
+            const value = e.target.value.toLowerCase();
+            
+            if (value.length > 0) {
+                const filtered = Object.keys(pandaSuggestions).filter(s => 
+                    s.toLowerCase().includes(value)
+                ).slice(0, 5);
+
+                if (filtered.length > 0) {
+                    suggestions.innerHTML = filtered.map(s => `
+                        <div class="suggestion-item" onclick="selectSuggestion('${s}')">
+                            <span class="suggestion-icon">🔍</span>
+                            <span>${s}</span>
+                        </div>
+                    `).join('');
+                    suggestions.classList.add('active');
+                } else {
+                    suggestions.classList.remove('active');
+                }
+            } else {
+                suggestions.classList.remove('active');
+            }
+        });
+
+        function selectSuggestion(text) {
+            searchInput.value = text;
+            suggestions.classList.remove('active');
+            performSearch();
+        }
+
+        function performSearch() {
+            const query = searchInput.value.toLowerCase();
+            if (query) {
+                const page = pandaSuggestions[query];
+                if (page) {
+                    window.location.href = page;
+                } else {
+                    // Find partial match
+                    for (let key in pandaSuggestions) {
+                        if (key.includes(query) || query.includes(key.split(' ')[0])) {
+                            window.location.href = pandaSuggestions[key];
+                            return;
+                        }
+                    }
+                    // Default to giant panda page
+                    window.location.href = 'giant-panda.html';
+                }
+            }
+        }
+
+        function searchTopic(topic) {
+            window.location.href = topicPages[topic] || 'giant-panda.html';
+        }
+
+        function randomArticle() {
+            const pages = Object.values(topicPages);
+            const randomPage = pages[Math.floor(Math.random() * pages.length)];
+            window.location.href = randomPage;
+        }
+
+        // Close suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.classList.remove('active');
+            }
+        });
+
+        // Handle Enter key
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+</body>
+</html>

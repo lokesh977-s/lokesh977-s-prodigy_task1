@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Panda - PandaPedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 500;
+            color: #202124;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+        }
+
+        .search-header {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-box-small {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box-small:focus {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        article {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #202124;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e8e8e8;
+            padding-bottom: 20px;
+        }
+
+        .article-meta {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #ea4335 0%, #fbbc04 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #202124;
+            margin: 30px 0 15px 0;
+            padding-top: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3c4043;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #fff3e0;
+            border-left: 4px solid #ea4335;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .info-box h3 {
+            color: #202124;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            color: #202124;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .related-links {
+            background: #f1f3f4;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .related-links h3 {
+            margin-bottom: 20px;
+            color: #202124;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .related-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #3c4043;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .related-card .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .related-card .title {
+            font-weight: 500;
+            color: #1a73e8;
+        }
+
+        footer {
+            background: #f2f2f2;
+            padding: 30px 40px;
+            margin-top: 60px;
+            text-align: center;
+            color: #70757a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .search-header {
+                margin: 0;
+                width: 100%;
+            }
+
+            article {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                height: 250px;
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🐼</span>
+            <span>PandaPedia</span>
+        </a>
+        <div class="search-header">
+            <input type="text" class="search-box-small" placeholder="Search PandaPedia..." id="searchInput">
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <article>
+        <h1>Red Panda (Ailurus fulgens)</h1>
+        <div class="article-meta">
+            Last updated: February 14, 2026 | Reading time: 7 minutes
+        </div>
+
+        <div class="hero-image">🦊</div>
+
+        <p>
+            The <strong>red panda</strong> (Ailurus fulgens), also known as the lesser panda, is a small mammal native to the eastern Himalayas and southwestern China. Despite its name, the red panda is not closely related to the giant panda. In fact, it is the only living member of the family Ailuridae and genus Ailurus, making it a unique evolutionary lineage.
+        </p>
+
+        <h2>Physical Characteristics</h2>
+        <p>
+            Red pandas are roughly the size of a domestic cat, though with a longer body and bushy tail. They typically weigh between 3.7 to 6.2 kg (8 to 14 lbs) and measure 51 to 64 cm (20 to 25 inches) in body length, with their tails adding an additional 28 to 59 cm (11 to 23 inches). Their reddish-brown fur, white face markings, and long, bushy, ringed tail make them one of the most visually distinctive mammals.
+        </p>
+
+        <div class="info-box">
+            <h3>Quick Facts</h3>
+            <ul>
+                <li><strong>Scientific Name:</strong> Ailurus fulgens</li>
+                <li><strong>Average Lifespan:</strong> 8-10 years in the wild, up to 15 in captivity</li>
+                <li><strong>Weight:</strong> 3.7-6.2 kg (8-14 lbs)</li>
+                <li><strong>Body Length:</strong> 51-64 cm (20-25 inches)</li>
+                <li><strong>Tail Length:</strong> 28-59 cm (11-23 inches)</li>
+                <li><strong>Diet:</strong> Primarily bamboo, also fruits, acorns, roots, eggs, and small animals</li>
+                <li><strong>Conservation Status:</strong> Endangered</li>
+                <li><strong>Population:</strong> Less than 10,000 individuals in the wild</li>
+            </ul>
+        </div>
+
+        <h2>Red Panda vs. Giant Panda: What's the Difference?</h2>
+        <p>
+            Despite sharing "panda" in their names and both eating bamboo, red pandas and giant pandas are not closely related. Here's a detailed comparison:
+        </p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Red Panda</th>
+                    <th>Giant Panda</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Family</strong></td>
+                    <td>Ailuridae</td>
+                    <td>Ursidae (bears)</td>
+                </tr>
+                <tr>
+                    <td><strong>Size</strong></td>
+                    <td>Cat-sized (3.7-6.2 kg)</td>
+                    <td>Bear-sized (70-125 kg)</td>
+                </tr>
+                <tr>
+                    <td><strong>Appearance</strong></td>
+                    <td>Reddish-brown with white markings</td>
+                    <td>Black and white</td>
+                </tr>
+                <tr>
+                    <td><strong>Habitat</strong></td>
+                    <td>Himalayas, temperate forests</td>
+                    <td>Mountain ranges in central China</td>
+                </tr>
+                <tr>
+                    <td><strong>Activity</strong></td>
+                    <td>Crepuscular (dawn/dusk)</td>
+                    <td>Diurnal (daytime)</td>
+                </tr>
+                <tr>
+                    <td><strong>Diet Diversity</strong></td>
+                    <td>Varied (bamboo, fruits, eggs)</td>
+                    <td>99% bamboo</td>
+                </tr>
+                <tr>
+                    <td><strong>Tree Climbing</strong></td>
+                    <td>Excellent, lives mostly in trees</td>
+                    <td>Good, but primarily terrestrial</td>
+                </tr>
+                <tr>
+                    <td><strong>Closest Relatives</strong></td>
+                    <td>Skunks, raccoons, weasels</td>
+                    <td>Other bears</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Habitat and Distribution</h2>
+        <p>
+            Red pandas inhabit temperate forests in the Himalayas and adjacent mountains, ranging from western Nepal to China in the Hengduan Mountains of Sichuan and Yunnan provinces, through northern Myanmar, and into parts of India, Bhutan, and Tibet. They prefer elevations between 2,200 and 4,800 meters (7,200 to 15,700 feet) where they can find old-growth forests with bamboo understory.
+        </p>
+
+        <p>
+            Their habitat is characterized by cool temperatures, bamboo availability, and access to water. Red pandas are arboreal, spending much of their time in trees, where they sleep, sunbathe, and escape predators. They prefer dense forest canopies and moderate slopes.
+        </p>
+
+        <h2>Diet and Feeding Behavior</h2>
+        <p>
+            Like giant pandas, red pandas are specialized herbivores with bamboo making up about 95% of their diet. However, unlike giant pandas, red pandas are more omnivorous and will consume a wider variety of foods including fruits (especially berries), acorns, roots, lichens, grasses, bird eggs, insects, and small rodents.
+        </p>
+
+        <p>
+            Red pandas have adapted to their bamboo diet with strong, curved, and sharp semi-retractile claws for gripping tree branches and bamboo stems. They also possess a "false thumb," an enlarged wrist bone that helps them grasp bamboo while feeding. However, like giant pandas, their digestive system is not particularly efficient at processing plant material, so they must consume large quantities—up to 3 kg (6.6 lbs) of fresh leaves and bamboo shoots daily.
+        </p>
+
+        <h2>Behavior and Social Structure</h2>
+        <p>
+            Red pandas are primarily solitary and territorial animals, with males having home ranges that often overlap with several females. They are most active during dawn and dusk (crepuscular), spending the day sleeping in trees with their long, bushy tails wrapped around themselves for warmth.
+        </p>
+
+        <p>
+            These agile climbers use their sharp claws and long tail for balance when navigating through trees. When threatened, red pandas may stand on their hind legs to appear larger and will release a pungent odor from their anal glands. They communicate through various vocalizations, including squeals, twitters, and warning whistles.
+        </p>
+
+        <h2>Reproduction</h2>
+        <p>
+            Red pandas have a breeding season that typically occurs from mid-January to early March. After a gestation period of about 134 days, females give birth to 1-4 cubs (usually 1-2) in tree hollows or rock crevices lined with vegetation. Cubs are born blind and helpless, weighing about 110-130 grams.
+        </p>
+
+        <p>
+            The mother cares for the cubs alone, and they remain in the nest for about 90 days. Young red pandas reach sexual maturity at around 18 months but typically don't breed until they are 2-3 years old.
+        </p>
+
+        <div class="info-box">
+            <h3>Conservation Challenges</h3>
+            <p>
+                Red pandas are classified as Endangered, with the main threats including:
+            </p>
+            <ul>
+                <li><strong>Habitat Loss:</strong> Deforestation for agriculture, logging, and development</li>
+                <li><strong>Habitat Fragmentation:</strong> Roads and human settlements breaking up forests</li>
+                <li><strong>Poaching:</strong> For fur and illegal pet trade</li>
+                <li><strong>Climate Change:</strong> Affecting bamboo distribution and forest composition</li>
+                <li><strong>Inbreeding:</strong> Small, isolated populations leading to genetic problems</li>
+                <li><strong>Competition:</strong> Domestic livestock grazing in panda habitat</li>
+            </ul>
+            <p>
+                Conservation efforts include protected areas, wildlife corridors, community-based conservation programs, and captive breeding initiatives. Several zoos worldwide participate in breeding programs to maintain genetic diversity.
+            </p>
+        </div>
+
+        <h2>Taxonomic Mystery</h2>
+        <p>
+            The red panda's taxonomic classification has been debated for decades. At various times, it has been classified with bears, raccoons, and even as its own family. Modern genetic analysis confirms that red pandas belong to their own unique family, Ailuridae, which diverged from other carnivores about 40 million years ago.
+        </p>
+
+        <p>
+            Recent research has identified two distinct species of red panda: the Himalayan red panda (Ailurus fulgens) and the Chinese red panda (Ailurus styani), which split about 220,000 years ago. The Chinese red panda is slightly larger with more distinctive facial markings.
+        </p>
+
+        <div class="related-links">
+            <h3>Related Articles</h3>
+            <div class="related-grid">
+                <a href="giant-panda.html" class="related-card">
+                    <div class="icon">🐼</div>
+                    <div class="title">Giant Panda</div>
+                    <div>Compare with the giant panda</div>
+                </a>
+                <a href="conservation.html" class="related-card">
+                    <div class="icon">🌱</div>
+                    <div class="title">Conservation</div>
+                    <div>Protecting endangered species</div>
+                </a>
+                <a href="habitat.html" class="related-card">
+                    <div class="icon">🏔️</div>
+                    <div class="title">Habitat</div>
+                    <div>Himalayan forest ecosystems</div>
+                </a>
+                <a href="bamboo-diet.html" class="related-card">
+                    <div class="icon">🎋</div>
+                    <div class="title">Bamboo Diet</div>
+                    <div>Why pandas eat bamboo</div>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 PandaPedia. All rights reserved. | <a href="index.html" style="color: #1a73e8; text-decoration: none;">Back to Home</a></p>
+    </footer>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
